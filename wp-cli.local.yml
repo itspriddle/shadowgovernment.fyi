@@ -1,0 +1,21 @@
+path: "public"
+
+server:
+  docroot: "public"
+  port: 9001
+  host: 0.0.0.0
+
+core config:
+  dbname: wpsg
+  dbuser: root
+  dbhost: 127.0.0.1
+  extra-php: |
+    define('WP_HOME',    "http://localhost:9001");
+    define('WP_SITEURL', 'http://localhost:9001');
+
+core install:
+  admin_user: priddle
+  admin_password: passw0rd
+  admin_email: priddle@priddle.local
+  url: http://localhost:9001
+  title: shadowgovernment.fyi

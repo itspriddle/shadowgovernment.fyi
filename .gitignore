@@ -1,0 +1,16 @@
+.envrc
+.DS_Store
+/dist/
+
+# WordPress core, config, uploads and third-party plugins are not tracked.
+# Only this site's own theme, plugin and mu-plugins live in git.
+/public/*
+!/public/wp-content/
+/public/wp-content/*
+!/public/wp-content/themes/
+/public/wp-content/themes/*
+!/public/wp-content/themes/shadowgov/
+!/public/wp-content/plugins/
+/public/wp-content/plugins/*
+!/public/wp-content/plugins/burrow-watch/
+!/public/wp-content/mu-plugins/
