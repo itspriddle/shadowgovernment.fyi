@@ -1,0 +1,6 @@
+# Third-party plugins bundled into releases. Format: slug version sha256
+# Update: bump the version, then run `bin/fetch-plugins --update-hashes`.
+redirection     5.10.1 f68a4be447ecba00c64e8a39d7517807ed49cc18e77b7a364c20cb31848235b7
+contact-form-7  6.2.6  888061ac9498860ea6576ef1f82548e2ecbf55bb8dfaa0631f16149605d1247a
+elementor       4.4.2  e767e637b89254293a219d4a3e3f2db0140e392de18b027df1585cf90c4a3ed5
+wp-super-cache  3.1.5  5a1af59e8a8289083de64d28ded9fb1dfb56ee996d4a84d3ed1f76c5f2224eb6

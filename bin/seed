@@ -1,0 +1,141 @@
+#!/usr/bin/env bash
+# Seed (or re-seed) an installed WordPress with the Shadow Government test site.
+# Idempotent: content, media and seeded users/options are wiped and rebuilt.
+set -euo pipefail
+
+SG_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+# shellcheck source=seed/lib/common.sh source-path=SCRIPTDIR/..
+. "$SG_ROOT/seed/lib/common.sh"
+
+usage() {
+  cat <<'USAGE'
+Usage: bin/seed [--path=DIR] [--with=FIXTURE[,FIXTURE...]] [--skip-large] [--skip-oddities]
+
+Wipes and re-seeds an installed WordPress site: activates the shadowgov theme
+and plugins, imports images and ~160 generated dossiers, creates posts, pages,
+menus, options, redirects and sightings, writes odd files into uploads, and
+creates one large random file.
+
+Options:
+  --path=DIR          WordPress root (default: ./public in this repo if present,
+                      otherwise WP-CLI's own resolution).
+  --with=LIST         Comma-separated opt-in fixtures to apply afterwards
+                      (see bin/fixture --help).
+  --skip-large        Don't create the large uploads file.
+  --skip-oddities     Don't write odd filenames into uploads.
+  -h, --help          Show this help.
+
+Environment:
+  WP_CLI              WP-CLI command (default "wp"), e.g. "wp --allow-root"
+                      or "php /opt/wp-cli.phar".
+  SEED_DOSSIERS       Number of generated dossier images (default 160).
+  SEED_LARGE_MB       Size of uploads/sg-raw/surveillance-feed-raw.bin in MB
+                      (default 300; 0 to skip).
+USAGE
+}
+
+WP_PATH=""
+WITH=""
+SKIP_LARGE=0
+SKIP_ODDITIES=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --path=*) WP_PATH="${1#--path=}" ;;
+    --path) shift; WP_PATH="${1:-}" ;;
+    --with=*) WITH="${1#--with=}" ;;
+    --with) shift; WITH="${1:-}" ;;
+    --skip-large) SKIP_LARGE=1 ;;
+    --skip-oddities) SKIP_ODDITIES=1 ;;
+    -h | --help) usage; exit 0 ;;
+    *) usage >&2; sg_die "Unknown argument: $1" ;;
+  esac
+  shift
+done
+
+SEED_DOSSIERS="${SEED_DOSSIERS:-160}"
+SEED_LARGE_MB="${SEED_LARGE_MB:-300}"
+case "$SEED_DOSSIERS" in '' | *[!0-9]*) sg_die "SEED_DOSSIERS must be a non-negative integer." ;; esac
+case "$SEED_LARGE_MB" in '' | *[!0-9]*) sg_die "SEED_LARGE_MB must be a non-negative integer." ;; esac
+export SEED_DOSSIERS SEED_LARGE_MB
+
+sg_init_wp "$WP_PATH"
+START="$(sg_now)"
+
+sg_step "Checking WordPress at $(sg_wp_path_label)"
+sg_require_installed
+sg_info "Home URL: $(sg_wp_value option get home)"
+
+sg_step "Activating theme and plugins"
+if wpc theme is-installed shadowgov >/dev/null 2>&1; then
+  wpc theme activate shadowgov || sg_warn "Could not activate theme shadowgov (is twentytwentyfive installed?)."
+else
+  sg_warn "Theme shadowgov is not installed; keeping the current theme."
+fi
+for plugin in burrow-watch redirection contact-form-7 elementor; do
+  if wpc plugin is-installed "$plugin" >/dev/null 2>&1; then
+    if wpc plugin is-active "$plugin" >/dev/null 2>&1; then
+      sg_info "Plugin '$plugin' already active."
+    else
+      wpc plugin activate "$plugin" || sg_warn "Could not activate plugin '$plugin'."
+    fi
+  else
+    sg_warn "Plugin '$plugin' is not installed; skipping (run bin/fetch-plugins for third-party plugins)."
+  fi
+done
+if wpc plugin is-active redirection >/dev/null 2>&1; then
+  wpc redirection database install >/dev/null 2>&1 || sg_warn "Redirection database install failed; redirects will be skipped."
+fi
+
+sg_step "Seeding content (seed/seed.php, SEED_DOSSIERS=$SEED_DOSSIERS)"
+wpc eval-file "$SG_ROOT/seed/seed.php" "$SG_ROOT/seed"
+wpc rewrite flush >/dev/null 2>&1 || true
+
+BASEDIR="$(sg_uploads_basedir)"
+if sg_is_local_path "$BASEDIR"; then
+  if [ "$SKIP_ODDITIES" -eq 1 ]; then
+    sg_info "Skipping uploads oddities (--skip-oddities)."
+  else
+    sg_step "Writing uploads oddities"
+    bash "$SG_ROOT/seed/uploads-oddities.sh" "$BASEDIR"
+  fi
+
+  if [ "$SKIP_LARGE" -eq 1 ] || [ "$SEED_LARGE_MB" -eq 0 ]; then
+    sg_info "Skipping large file."
+  else
+    sg_step "Creating ${SEED_LARGE_MB} MB surveillance-feed-raw.bin"
+    mkdir -p "$BASEDIR/sg-raw"
+    LARGE="$BASEDIR/sg-raw/surveillance-feed-raw.bin"
+    rm -f "$LARGE"
+    t="$(sg_now)"
+    dd if=/dev/urandom of="$LARGE" bs=1048576 count="$SEED_LARGE_MB" 2>/dev/null \
+      || sg_die "dd failed writing $LARGE (disk full?)"
+    sg_info "Wrote $LARGE in $(( $(sg_now) - t ))s"
+    wpc eval-file "$SG_ROOT/seed/cli/register-large-file.php" "$LARGE" "Surveillance feed (raw)"
+  fi
+else
+  sg_warn "Uploads basedir '$BASEDIR' is not a local filesystem path; skipping oddities and the large file."
+fi
+
+if [ -n "$WITH" ]; then
+  sg_step "Applying fixtures: $WITH"
+  OLD_IFS="$IFS"; IFS=','
+  # shellcheck disable=SC2086
+  set -- $WITH
+  IFS="$OLD_IFS"
+  for fixture in "$@"; do
+    [ -n "$fixture" ] || continue
+    if [ -n "$WP_PATH" ]; then
+      "$SG_ROOT/bin/fixture" "$fixture" "--path=$WP_PATH"
+    else
+      "$SG_ROOT/bin/fixture" "$fixture"
+    fi
+  done
+fi
+
+sg_step "Summary"
+wpc eval-file "$SG_ROOT/seed/cli/summary.php"
+if wpc cli has-command "burrow-watch status" >/dev/null 2>&1; then
+  wpc burrow-watch status || sg_warn "wp burrow-watch status failed."
+fi
+sg_info ""
+sg_info "Done in $(( $(sg_now) - START ))s."

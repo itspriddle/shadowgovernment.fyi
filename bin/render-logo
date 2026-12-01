@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Render the theme's logo.png and screenshot.png from assets/logo.svg.
+# ImageMagick's internal SVG renderer mishandles rotated groups, so the
+# "DOES NOT EXIST" stamp is drawn separately and composited. macOS fonts.
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+M="${MAGICK:-magick}"
+A="$root/public/wp-content/themes/shadowgov/assets"; OUT="$A"
+W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT
+BOLD="/System/Library/Fonts/Supplemental/Courier New Bold.ttf"
+# Strip the stamp group from a copy of the SVG.
+awk '/<g id="stamp"/{skip=1} !skip{print} skip&&/<\/g>/{skip=0}' "$A/logo.svg" > "$W/base.svg"
+$M -font "$BOLD" -background none "$W/base.svg" "$W/base.png"
+$M -size 260x64 xc:none \
+  -fill 'rgba(14,14,12,0.75)' -stroke '#D8342C' -strokewidth 5 -draw 'roundrectangle 6,6 253,57 6,6' \
+  -fill none -strokewidth 2 -draw 'roundrectangle 14,13 245,50 3,3' \
+  -stroke none -fill '#D8342C' -font "$BOLD" -pointsize 27 -gravity center -annotate +0+1 'DOES NOT EXIST' \
+  -background none -rotate -12 "$W/stamp.png"
+$M "$W/base.png" "$W/stamp.png" -gravity center -geometry +0+44 -composite -depth 8 "$OUT/logo.png"
+REG="/System/Library/Fonts/Supplemental/Courier New.ttf"
+$M -size 1200x900 xc:'#0E0E0C' \
+  \( -size 1x3 xc:'#0E0E0C' -fill '#16150F' -draw 'point 0,0' -write mpr:scan +delete \) \
+  -fill mpr:scan -draw 'color 0,0 reset' \
+  -stroke '#D8342C' -strokewidth 3 -draw 'line 80,60 1120,60' -draw 'line 80,840 1120,840' \
+  -stroke none -fill '#D8342C' -draw 'circle 80,60 87,60' -draw 'circle 1120,60 1127,60' -draw 'circle 80,840 87,840' -draw 'circle 1120,840 1127,840' \
+  "$OUT/logo.png" -gravity north -geometry +0+110 -composite \
+  -font "$REG" -fill '#D9C28F' -pointsize 34 -gravity north -annotate +0+655 'Groundhogs are not real. Stay vigilant.' \
+  -font "$BOLD" -fill '#4AF07A' -pointsize 22 -annotate +0+720 '> CLEARANCE LEVEL: TOP SECRET' \
+  -depth 8 "$OUT/../screenshot.png"

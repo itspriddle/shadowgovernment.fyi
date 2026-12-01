@@ -1,0 +1,212 @@
+[
+    {
+        "slug": "hero-burrow-surveillance",
+        "file": "hero-burrow-surveillance.jpg",
+        "title": "Burrow Surveillance Grid (Hero)",
+        "alt": "Night-vision photo of a snowy field dotted with burrow holes, each one glowing with a faint antenna light",
+        "prompt": "Wide establishing shot, grainy 1970s night-vision surveillance photograph of a snowy Pennsylvania field at 3 a.m. Dozens of groundhog burrow holes arranged in a suspiciously perfect grid, each with a tiny blinking red antenna poking out. Green-tinted monochrome, heavy film grain, CRT scanlines, timestamp overlay '02-02 03:14:07' in the corner, a crosshair reticle in the center. Leave generous dark negative space on the left third for headline text. Ominous but funny.",
+        "width": 2752,
+        "height": 1536,
+        "usage": "Home page hero cover block; Evidence Locker (Elementor) header image"
+    },
+    {
+        "slug": "phil-animatronic-xray",
+        "file": "phil-animatronic-xray.jpg",
+        "title": "Exhibit A: Phil, X-Ray",
+        "alt": "X-ray film of a groundhog revealing gears, servos and a 9-volt battery where organs should be",
+        "prompt": "Medical X-ray film clipped to a lightbox, showing the unmistakable silhouette of a plump groundhog. Inside: brass gears, servo motors, ribbon cables, a single 9-volt battery where the heart should be, and a tiny speaker in the throat. Blue-grey radiograph tones, scratched film, a handwritten grease-pencil label 'SUBJECT P. - UNIT 7 OF 12'. Clinical, deadpan, absurd.",
+        "width": 2752,
+        "height": 1536,
+        "usage": "Featured image: 'Punxsutawney Phil Is an Animatronic' post; Evidence Locker (Elementor) image widget; sg_settings evidence_urls"
+    },
+    {
+        "slug": "burrow-antenna",
+        "file": "burrow-antenna.jpg",
+        "title": "Burrow With Antenna Array",
+        "alt": "Cross-section diagram photo of a groundhog burrow containing a satellite dish, cables and a server rack",
+        "prompt": "Faded 1960s government-issue cutaway photograph of a groundhog burrow, cross-section view of the soil. Instead of a nest the burrow contains a miniature server rack with blinking lights, coiled coax cable, a tiny satellite dish angled toward the sky, and a clipboard. Kodachrome color shift, dust specks, dossier paperclip in the top corner, stamped 'LISTENING POST 14-B'.",
+        "width": 2752,
+        "height": 1536,
+        "usage": "Featured image: 'Burrows Are Listening Posts' post; gallery in the same post"
+    },
+    {
+        "slug": "groundhog-day-crowd",
+        "file": "groundhog-day-crowd.jpg",
+        "title": "Ceremony Crowd, Telephoto",
+        "alt": "Long-lens photo of a winter crowd watching men in top hats hold up a groundhog, with one man holding a remote control",
+        "prompt": "Grainy long-lens telephoto photograph, as if taken from a parked van, of a cheerful winter crowd at dawn watching men in black top hats and overcoats lift a groundhog on a tree-stump stage. A red circle drawn in marker highlights one top-hatted man discreetly holding a TV remote control behind his back. Washed-out 1980s color, motion blur, frost on the van window edge. No real logos or identifiable real people.",
+        "width": 2752,
+        "height": 1536,
+        "usage": "Featured image: 'Groundhog Day Is a Weather-Control Psyop' post; Home page gallery"
+    },
+    {
+        "slug": "weather-control-tower",
+        "file": "weather-control-tower.jpg",
+        "title": "Weather Relay Tower 'GOBBLER'",
+        "alt": "Polaroid of a rural radio tower shaped like a giant groundhog standing on its hind legs, emitting storm clouds",
+        "prompt": "Faded Polaroid of a rural radio tower in a cornfield. The lattice steel structure is unmistakably shaped like a giant groundhog standing on its hind legs. Dark storm clouds and a small localized snow squall emerge from its top. Polaroid frame with handwritten Sharpie caption 'they said it was a cell tower'. Muted overexposed color, light leak on the edge, slightly crooked.",
+        "width": 2048,
+        "height": 2048,
+        "usage": "Featured image: 'Six More Weeks of Winter Is a Subscription Plan' post; Weather Control gallery"
+    },
+    {
+        "slug": "shadow-probability-chart",
+        "file": "shadow-probability-chart.jpg",
+        "title": "Shadow Probability Chart",
+        "alt": "Hand-drawn chart on graph paper comparing groundhog shadow sightings to a cloud-seeding schedule, lines suspiciously identical",
+        "prompt": "Overhead flat-lay photo of a hand-drawn line chart on yellowed engineering graph paper. Two lines labeled 'SHADOW SEEN' and 'CLOUD SEEDING FLIGHTS' track each other perfectly from 1950 to 2025. Red pen annotations: 'TOO PERFECT', 'WHO APPROVED THIS?', a coffee ring stain, a mechanical pencil lying across the page. Crisp but aged, warm desk-lamp lighting.",
+        "width": 2752,
+        "height": 1536,
+        "usage": "Inline image: 'Groundhog Day Is a Weather-Control Psyop' post; Evidence Locker"
+    },
+    {
+        "slug": "marmot-passport",
+        "file": "marmot-passport.jpg",
+        "title": "Murmeltier-Reisepass",
+        "alt": "A small fake passport for a marmot, with a stern marmot ID photo and multiple border stamps",
+        "prompt": "Close-up macro photo of a tiny burgundy passport open on a train-station table. The ID photo shows a stern alpine marmot in a turtleneck. Fictional issuing authority 'BUNDESAMT FUR NAGETIERWESEN' (fictional), multiple smudged border stamps from Alpine countries, a hand-written note in German 'Kein echtes Tier' on a sticky note. Cold-war spy thriller aesthetic, shallow depth of field, film grain.",
+        "width": 2752,
+        "height": 1536,
+        "usage": "Featured image: German post 'Das Murmeltier-Komplott'"
+    },
+    {
+        "slug": "woodchuck-ledger",
+        "file": "woodchuck-ledger.jpg",
+        "title": "Woodchuck Wood Ledger",
+        "alt": "Old accounting ledger with a column titled 'Wood Chucked' where every entry is zero",
+        "prompt": "Top-down photo of an old green accounting ledger, ink entries in fountain-pen cursive, columns headed 'DATE', 'WOODCHUCK', 'WOOD CHUCKED (CORDS)'. Every single entry in the last column is 0.00, going back decades. A red 'AUDIT FAILED' stamp, a rubber band, a pile of untouched firewood logs blurred in the background. Sepia, archival, dusty, funny.",
+        "width": 2752,
+        "height": 1536,
+        "usage": "Featured image: 'How Much Wood Would a Woodchuck Chuck?' post"
+    },
+    {
+        "slug": "acorn-transmitter",
+        "file": "acorn-transmitter.jpg",
+        "title": "Acorn Transmitter, Disassembled",
+        "alt": "An acorn split open on a workbench revealing a microphone, circuit board and antenna wire",
+        "prompt": "Evidence-photo of an acorn split cleanly in half on a grey workbench, revealing a tiny printed circuit board, a microphone capsule, a coin-cell battery and a hair-thin copper antenna. Numbered yellow evidence markers 1 to 4, a ruler for scale, tweezers. Flat harsh flash lighting like a 1990s police evidence photo, slight red-eye-era color cast.",
+        "width": 2048,
+        "height": 2048,
+        "usage": "Featured image: 'Acorns Are Microphones' post; gallery in the same post"
+    },
+    {
+        "slug": "top-hat-committee",
+        "file": "top-hat-committee.jpg",
+        "title": "The Top Hat Committee",
+        "alt": "Silhouettes of men in top hats seated around a table under a single lamp, a wind-up key on the table",
+        "prompt": "Dim smoke-filled back room, film-noir photograph of seven anonymous silhouettes in top hats seated around a round table under a single hanging green-shaded lamp. In the center of the table: an enormous brass wind-up key and a weather map of North America. Faces in total shadow, no identifiable people. High-contrast black and white, heavy grain, slight vignette.",
+        "width": 2752,
+        "height": 1536,
+        "usage": "Featured image: 'The Top Hat Committee' post"
+    },
+    {
+        "slug": "phil-thermal",
+        "file": "phil-thermal.jpg",
+        "title": "Thermal Scan: Subject P.",
+        "alt": "Thermal camera image of a groundhog showing no body heat except a glowing battery compartment",
+        "prompt": "False-color thermal camera image (ironbow palette) of a groundhog sitting on a stump in the snow. The animal registers as cold blue everywhere except a perfectly rectangular hot-orange battery compartment in its belly and two glowing LED eyes. Thermal camera UI overlay: temperature scale bar, crosshair reading '-4.2 C', recording dot, timestamp. Grainy sensor noise.",
+        "width": 2752,
+        "height": 1536,
+        "usage": "Featured image: 'Thermal Imaging Shows Phil Has No Body Heat' post; source for formats/phil-thermal.{webp,avif,heic}"
+    },
+    {
+        "slug": "dossier-cover",
+        "file": "dossier-cover.jpg",
+        "title": "Dossier Cover: DOES NOT EXIST",
+        "alt": "Manila folder stamped DOES NOT EXIST in red, with a groundhog photo paperclipped to the front",
+        "prompt": "Flat-lay of a worn manila file folder on a dark wood desk, a big red rubber stamp 'DOES NOT EXIST' slanted across it, a small black-and-white groundhog photo paperclipped to the corner, label tab reading 'MARMOTA MONAX - FILE CLOSED'. Coffee ring, a magnifying glass, harsh desk-lamp light. Retro spy-movie prop aesthetic, film grain.",
+        "width": 1792,
+        "height": 2400,
+        "usage": "Redacted Archive page header; Evidence Locker (Elementor) image widget; Leaked Docs category"
+    },
+    {
+        "slug": "corkboard-red-string",
+        "file": "corkboard-red-string.jpg",
+        "title": "The Board",
+        "alt": "Conspiracy corkboard covered in groundhog photos, maps and index cards connected by red string",
+        "prompt": "Wall-sized corkboard in a cramped basement office, covered with groundhog photos, weather maps, calendar pages with February 2 circled, index cards reading 'ANIMATRONIC?', 'WHO WINDS HIM', 'ACORNS = MICS', all connected by a frantic web of red string converging on a single photo of a top hat. Warm tungsten lighting, slightly blurry, 1990s disposable-camera look with date stamp.",
+        "width": 2752,
+        "height": 1536,
+        "usage": "About page image; Home page gallery"
+    },
+    {
+        "slug": "japan-weather-robot",
+        "file": "japan-weather-robot.jpg",
+        "title": "No Groundhogs in Japan",
+        "alt": "A rainy Tokyo street at night with a billboard showing a crossed-out groundhog",
+        "prompt": "Rainy Tokyo side street at night, neon reflections on wet pavement, a vertical billboard showing a cartoon groundhog with a big red X over it and Japanese text that roughly reads 'not imported'. A lone weather balloon floats above the rooftops. Cinematic, grainy 35mm film photo, teal and magenta color grading, slightly out of focus, mysterious.",
+        "width": 2752,
+        "height": 1536,
+        "usage": "Featured image: 'Japan Has No Groundhogs' post"
+    },
+    {
+        "slug": "marmota-decoy",
+        "file": "marmota-decoy.jpg",
+        "title": "La Marmota Señuelo",
+        "alt": "An alpine marmot on a mountain rock with a visible seam and a price tag on its ear",
+        "prompt": "Telephoto nature-documentary style photo of an alpine marmot standing on a rock in the Pyrenees, but on closer inspection there is a visible plastic seam along its side and a price tag dangling from one ear. Bright mountain light, slightly washed-out 1970s magazine print look with halftone dots, ripped page edge on one side.",
+        "width": 2752,
+        "height": 1536,
+        "usage": "Featured image: Spanish post 'La marmota que nunca existió'"
+    },
+    {
+        "slug": "hibernation-dock",
+        "file": "hibernation-dock.jpg",
+        "title": "Hibernation Charging Dock",
+        "alt": "A charging dock shaped like a burrow, with a power cord and a groundhog-shaped slot",
+        "prompt": "Product-catalog style photo from a vintage 1980s electronics catalog: a beige plastic charging dock molded to look like a dirt burrow entrance, with a groundhog-shaped recess, a coiled power cord, a green 'CHARGED' LED and a fake brand name 'HIBERNATRON 3000' (fictional). Glossy catalog lighting, halftone print texture, slightly yellowed paper.",
+        "width": 2048,
+        "height": 2048,
+        "usage": "Inline image: 'Burrows Are Listening Posts' and 'Animatronic Phil' galleries"
+    },
+    {
+        "slug": "agent-trenchcoat",
+        "file": "agent-trenchcoat.jpg",
+        "title": "Field Agent, Unidentified",
+        "alt": "Back view of a person in a trench coat and fedora photographing a groundhog burrow at dusk",
+        "prompt": "Grainy candid photograph from behind of an anonymous figure in a beige trench coat and fedora, crouched in tall winter grass photographing a groundhog burrow with a huge vintage telephoto lens. Dusk, foggy, blue hour, the burrow faintly glowing. No face visible. Cinematic spy-thriller still, film grain, slight motion blur.",
+        "width": 1792,
+        "height": 2400,
+        "usage": "Featured image: 'Reader Mailbag' post; About page"
+    },
+    {
+        "slug": "sighting-map",
+        "file": "sighting-map.jpg",
+        "title": "National Sighting Map",
+        "alt": "A pinned paper map with hundreds of red pins forming the outline of a groundhog",
+        "prompt": "Top-down photo of a large paper road map of North America on a wall, covered with hundreds of red push pins marking 'sightings'. Viewed from a distance the pins clearly form the outline of a groundhog in profile. A few pins have tiny paper flags with question marks. Fluorescent office lighting, slightly crooked, 1980s photocopy texture.",
+        "width": 2752,
+        "height": 1536,
+        "usage": "Report a Sighting page; 'Scheduled Disclosure: The Full Burrow Map' post"
+    },
+    {
+        "slug": "weather-balloon",
+        "file": "weather-balloon.jpg",
+        "title": "Weather Balloon Over Punxsutawney",
+        "alt": "A weather balloon with a groundhog-shaped payload drifting over a snowy small town",
+        "prompt": "Grainy, slightly out-of-focus photo of a white weather balloon high above a snowy small town at dawn, its dangling payload unmistakably groundhog-shaped with a tiny blinking light. UFO-photo aesthetic: blurry, overexposed sky, a church steeple and power lines in the foreground, 1970s color film grain, a circle drawn around the payload.",
+        "width": 2752,
+        "height": 1536,
+        "usage": "Featured image: 'Scheduled Disclosure' (future) post; Weather Control category"
+    },
+    {
+        "slug": "redacted-memo",
+        "file": "redacted-memo.jpg",
+        "title": "Memo 77-B, Mostly Redacted",
+        "alt": "Typewritten government memo where nearly every line is blacked out except the word groundhog",
+        "prompt": "Scan of a typewritten 1977 government memo on onionskin paper, heading 'MEMORANDUM - BUREAU OF SEASONAL AFFAIRS' (fictional). Nearly every line is covered by thick black redaction bars, except scattered surviving words: 'groundhog', 'firmware', 'shadow', 'deny everything'. Coffee stain, staple holes, photocopier streaks, slight skew. High-resolution document scan look.",
+        "width": 1792,
+        "height": 2400,
+        "usage": "Featured image: password-protected 'Leaked Memo' post; Evidence Locker; Redacted Archive"
+    },
+    {
+        "slug": "fur-sample-evidence",
+        "file": "fur-sample-evidence.jpg",
+        "title": "Fur Sample #4417 (Synthetic)",
+        "alt": "Evidence bag holding a tuft of brown fur with a lab label reading 100% polyester",
+        "prompt": "Clear plastic evidence bag on a stainless-steel lab table holding a tuft of brown groundhog-colored fur. Lab label on the bag: 'SAMPLE #4417 - RESULT: 100% POLYESTER, MACHINE WASH COLD'. Chain-of-custody form underneath, blue nitrile glove at the edge of frame. Cold fluorescent forensic lighting, shallow depth of field, crisp but slightly grainy.",
+        "width": 2048,
+        "height": 2048,
+        "usage": "Inline image: 'Thermal Imaging' post; Evidence Locker gallery"
+    }
+]

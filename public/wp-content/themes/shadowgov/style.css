@@ -1,0 +1,266 @@
+/*
+Theme Name: Shadow Government
+Theme URI: https://github.com/itspriddle/shadowgovernment.fyi
+Description: Classified-dossier child theme for shadowgovernment.fyi. Groundhogs do not exist. Test site for a WordPress hosting platform.
+Author: The Committee
+Template: twentytwentyfive
+Version: 0.1.0
+Update URI: false
+Requires at least: 6.7
+Requires PHP: 8.2
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: shadowgov
+*/
+
+/* Dossier styles. Colors come from theme.json presets. */
+
+:root {
+	--sg-black: var(--wp--preset--color--base);
+	--sg-ink: var(--wp--preset--color--contrast);
+	--sg-manila: var(--wp--preset--color--accent-1);
+	--sg-red: var(--wp--preset--color--accent-2);
+	--sg-green: var(--wp--preset--color--accent-3);
+	--sg-ash: var(--wp--preset--color--accent-4);
+	--sg-panel: var(--wp--preset--color--accent-5);
+	--sg-mono: var(--wp--preset--font-family--ibm-plex-mono);
+	--sg-type: var(--wp--preset--font-family--special-elite);
+}
+
+body {
+	/* Faint scanline texture. */
+	background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 3px);
+}
+
+::selection {
+	background: var(--sg-red);
+	color: var(--sg-ink);
+}
+
+:where(a):focus-visible {
+	outline: 2px dashed var(--sg-green);
+	outline-offset: 3px;
+}
+
+/* Header / footer: red-string rules. */
+.sg-header {
+	border-bottom: 2px solid var(--sg-red);
+	box-shadow: 0 4px 0 -2px var(--sg-black), 0 5px 0 -2px color-mix(in srgb, var(--sg-red) 50%, transparent);
+}
+
+.sg-header .wp-block-site-title a,
+.sg-footer .wp-block-site-title a {
+	color: var(--sg-ink);
+	text-decoration: none;
+}
+
+.sg-header__kicker,
+.sg-kicker {
+	margin: 0;
+	color: var(--sg-green);
+	font-family: var(--sg-mono);
+	font-size: 0.75rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.sg-header .wp-block-navigation a {
+	text-decoration: none;
+}
+
+.sg-header .wp-block-navigation a:hover {
+	color: var(--sg-green);
+}
+
+.sg-footer {
+	background: var(--sg-panel);
+	border-top: 2px dashed var(--sg-red);
+}
+
+.sg-footer__tagline {
+	margin: 0;
+	font-family: var(--sg-type);
+	color: var(--sg-manila);
+}
+
+.sg-footer__status {
+	font-family: var(--sg-mono);
+	color: var(--sg-green);
+}
+
+.sg-footer__status p {
+	margin: 0;
+}
+
+.sg-footer__fineprint {
+	color: var(--sg-ash);
+	font-family: var(--sg-mono);
+}
+
+/* Post list: manila case files pinned with red string. */
+.sg-intro {
+	margin-bottom: var(--wp--preset--spacing--40);
+}
+
+.sg-file {
+	position: relative;
+	margin-bottom: var(--wp--preset--spacing--40);
+	background: var(--sg-panel);
+	border: 1px solid color-mix(in srgb, var(--sg-manila) 25%, transparent);
+	border-left: 4px solid var(--sg-manila);
+}
+
+.sg-file::before {
+	/* Push pin. */
+	content: "";
+	position: absolute;
+	top: -6px;
+	right: 18px;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: var(--sg-red);
+	box-shadow: 0 0 0 2px var(--sg-black);
+}
+
+.sg-file .wp-block-post-title a {
+	color: var(--sg-ink);
+	text-decoration: none;
+}
+
+.sg-file .wp-block-post-title a:hover {
+	color: var(--sg-manila);
+	text-decoration: underline;
+	text-decoration-color: var(--sg-red);
+}
+
+.sg-file .wp-block-post-excerpt__more-link {
+	font-family: var(--sg-mono);
+	font-size: 0.85rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+/* Single dossier. */
+.sg-dossier__meta {
+	padding-bottom: var(--wp--preset--spacing--20);
+	border-bottom: 1px dashed color-mix(in srgb, var(--sg-ink) 25%, transparent);
+}
+
+.sg-clearance {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 0.4em;
+	align-items: center;
+	padding: 0.3em 0.7em;
+	border: 2px solid var(--sg-red);
+	font-family: var(--sg-mono);
+	font-size: 0.8rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.sg-clearance__label {
+	color: var(--sg-ash);
+}
+
+.sg-clearance__level {
+	color: var(--sg-black);
+	background: var(--sg-red);
+	padding: 0 0.4em;
+	font-weight: 700;
+}
+
+.sg-dossier .wp-block-post-content a {
+	text-decoration-color: var(--sg-red);
+	text-underline-offset: 0.2em;
+}
+
+/* Redaction bars: hover or focus to "declassify". */
+.sg-redact,
+.redacted {
+	background: var(--sg-ink);
+	color: transparent;
+	padding: 0 0.15em;
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+	transition: background-color 0.2s, color 0.2s;
+	user-select: none;
+}
+
+.sg-redact:hover,
+.redacted:hover {
+	background: color-mix(in srgb, var(--sg-ink) 15%, transparent);
+	color: inherit;
+}
+
+/* Rubber stamp. */
+.sg-stamp {
+	display: inline-block;
+	width: fit-content;
+	margin-inline: 0;
+	padding: 0.15em 0.6em;
+	border: 3px double var(--sg-red);
+	border-radius: 4px;
+	color: var(--sg-red);
+	font-family: var(--sg-type);
+	font-size: clamp(1.25rem, 4vw, 2rem);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	transform: rotate(-6deg);
+	opacity: 0.9;
+}
+
+.sg-stamp--inline {
+	font-size: 1.1rem;
+	margin-top: var(--wp--preset--spacing--40);
+}
+
+/* Terminal readout. */
+.sg-terminal {
+	padding: var(--wp--preset--spacing--30);
+	background: #000;
+	border: 1px solid color-mix(in srgb, var(--sg-green) 40%, transparent);
+	color: var(--sg-green);
+	font-family: var(--sg-mono);
+	font-size: 0.9rem;
+}
+
+.sg-terminal .sg-redact {
+	background: var(--sg-green);
+}
+
+.sg-404 .wp-block-heading {
+	margin-top: var(--wp--preset--spacing--30);
+}
+
+/* Inputs. */
+.wp-block-search__input,
+input[type="text"],
+input[type="email"],
+input[type="search"],
+textarea,
+select {
+	background: var(--sg-panel);
+	color: var(--sg-ink);
+	border: 1px solid color-mix(in srgb, var(--sg-manila) 40%, transparent);
+	border-radius: 0;
+	font-family: var(--sg-mono);
+}
+
+@media (max-width: 600px) {
+	.sg-header .wp-block-site-logo img {
+		width: 44px;
+	}
+
+	.sg-stamp {
+		transform: rotate(-3deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sg-redact,
+	.redacted {
+		transition: none;
+	}
+}

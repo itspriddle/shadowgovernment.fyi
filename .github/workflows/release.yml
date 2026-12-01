@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Lint PHP
+        run: find public/wp-content bin seed -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+
+      - name: Package
+        run: bin/package "${GITHUB_REF_NAME}"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          # Version-less copies keep releases/latest/download/... URLs stable.
+          cp "dist/shadowgovernment-${version}.tar.gz" dist/shadowgovernment.tar.gz
+          cp "dist/shadowgovernment-${version}.zip" dist/shadowgovernment.zip
+          gh release create "${GITHUB_REF_NAME}" \
+            "dist/shadowgovernment-${version}.tar.gz" \
+            "dist/shadowgovernment-${version}.zip" \
+            "dist/shadowgovernment-${version}.sha256" \
+            dist/shadowgovernment.tar.gz \
+            dist/shadowgovernment.zip \
+            --title "${GITHUB_REF_NAME}" --generate-notes

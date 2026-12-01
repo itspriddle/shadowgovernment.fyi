@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="sg-logo-title">
+	<title id="sg-logo-title">SHADOWGOVERNMENT.FYI: eye-in-pyramid over a groundhog stamped DOES NOT EXIST</title>
+	<!-- Backdrop -->
+	<rect x="0" y="0" width="512" height="512" rx="36" fill="#0E0E0C"/>
+	<rect x="14" y="14" width="484" height="484" rx="26" fill="none" stroke="#D9C28F" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 6"/>
+
+	<!-- Rays -->
+	<g stroke="#D9C28F" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round">
+		<line x1="256" y1="40" x2="256" y2="22"/>
+		<line x1="214" y1="50" x2="196" y2="30"/>
+		<line x1="298" y1="50" x2="316" y2="30"/>
+		<line x1="180" y1="74" x2="150" y2="58"/>
+		<line x1="332" y1="74" x2="362" y2="58"/>
+	</g>
+
+	<!-- Pyramid -->
+	<polygon points="256,56 420,330 92,330" fill="#D9C28F" stroke="#0E0E0C" stroke-width="4" stroke-linejoin="round"/>
+	<line x1="203" y1="144" x2="309" y2="144" stroke="#0E0E0C" stroke-width="5"/>
+	<g stroke="#0E0E0C" stroke-opacity="0.35" stroke-width="2">
+		<line x1="168" y1="202" x2="344" y2="202"/>
+		<line x1="133" y1="262" x2="379" y2="262"/>
+		<line x1="230" y1="202" x2="230" y2="262"/>
+		<line x1="300" y1="202" x2="300" y2="262"/>
+		<line x1="190" y1="262" x2="190" y2="330"/>
+		<line x1="330" y1="262" x2="330" y2="330"/>
+	</g>
+
+	<!-- Eye -->
+	<path d="M206,106 Q256,70 306,106 Q256,142 206,106 Z" fill="#ECE6D6" stroke="#0E0E0C" stroke-width="4"/>
+	<circle cx="256" cy="106" r="17" fill="#4AF07A" stroke="#0E0E0C" stroke-width="3"/>
+	<circle cx="256" cy="106" r="7" fill="#0E0E0C"/>
+	<circle cx="261" cy="101" r="3" fill="#ECE6D6"/>
+
+	<!-- Burrow mound -->
+	<ellipse cx="256" cy="352" rx="150" ry="20" fill="#2A2620"/>
+	<ellipse cx="256" cy="346" rx="62" ry="10" fill="#0E0E0C"/>
+
+	<!-- Groundhog silhouette (alleged) -->
+	<g fill="#0E0E0C" stroke="#ECE6D6" stroke-width="3" stroke-linejoin="round">
+		<path d="M256,212
+			C236,212 224,222 222,236
+			C214,230 206,236 210,244
+			C212,248 216,250 220,250
+			C220,258 222,264 226,270
+			C208,282 200,304 204,326
+			C206,340 216,348 228,348
+			L284,348
+			C296,348 306,340 308,326
+			C312,304 304,282 286,270
+			C290,264 292,258 292,250
+			C296,250 300,248 302,244
+			C306,236 298,230 290,236
+			C288,222 276,212 256,212 Z"/>
+	</g>
+	<!-- Paws, snout, eyes -->
+	<g fill="#0E0E0C" stroke="#ECE6D6" stroke-width="2.5">
+		<ellipse cx="240" cy="290" rx="9" ry="7"/>
+		<ellipse cx="272" cy="290" rx="9" ry="7"/>
+	</g>
+	<ellipse cx="256" cy="256" rx="12" ry="8" fill="#2A2620"/>
+	<ellipse cx="256" cy="252" rx="4" ry="3" fill="#ECE6D6"/>
+	<circle cx="244" cy="240" r="3" fill="#ECE6D6"/>
+	<circle cx="268" cy="240" r="3" fill="#ECE6D6"/>
+	<rect x="252" y="262" width="8" height="6" fill="#ECE6D6"/>
+
+	<!-- Rubber stamp -->
+	<g id="stamp" transform="rotate(-12 256 300)">
+		<rect x="132" y="276" width="248" height="52" rx="6" fill="#0E0E0C" fill-opacity="0.75" stroke="#D8342C" stroke-width="5"/>
+		<rect x="140" y="283" width="232" height="38" rx="3" fill="none" stroke="#D8342C" stroke-width="2"/>
+		<text x="256" y="311" text-anchor="middle" font-family="Courier New, Courier, monospace" font-weight="bold" font-size="27" fill="#D8342C">DOES NOT EXIST</text>
+	</g>
+
+	<!-- Red string with pins -->
+	<path d="M60,396 Q160,382 256,396 T452,392" fill="none" stroke="#D8342C" stroke-width="2.5"/>
+	<circle cx="60" cy="396" r="6" fill="#D8342C"/>
+	<circle cx="256" cy="396" r="6" fill="#D8342C"/>
+	<circle cx="452" cy="392" r="6" fill="#D8342C"/>
+
+	<!-- Wordmark -->
+	<text x="256" y="442" text-anchor="middle" font-family="Courier New, Courier, monospace" font-weight="bold" font-size="35" fill="#ECE6D6">SHADOWGOVERNMENT.FYI</text>
+	<text x="256" y="472" text-anchor="middle" font-family="Courier New, Courier, monospace" font-size="17" fill="#4AF07A">GROUNDHOGS DO NOT EXIST</text>
+</svg>

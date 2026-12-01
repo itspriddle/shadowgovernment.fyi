@@ -1,0 +1,126 @@
+#!/usr/bin/env bash
+# Copy this release's wp-content overlay (theme, plugins, mu-plugins) into an
+# existing WordPress install, then seed it with bin/seed.
+set -euo pipefail
+
+SG_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+# shellcheck source=seed/lib/common.sh source-path=SCRIPTDIR/..
+. "$SG_ROOT/seed/lib/common.sh"
+
+usage() {
+  cat <<'USAGE'
+Usage: bin/install --path=DIR [--no-seed] [bin/seed options...]
+
+Copies the release overlay from this checkout/tarball into DIR's wp-content:
+  public/wp-content/themes/shadowgov   -> <wp-content>/themes/shadowgov   (replaced)
+  public/wp-content/plugins/*          -> <wp-content>/plugins/*          (each replaced)
+  public/wp-content/mu-plugins/*       -> <wp-content>/mu-plugins/        (files added/updated;
+                                          other mu-plugins are left alone)
+Then runs: bin/seed --path=DIR [options]
+
+Options:
+  --path=DIR    WordPress root of the target site (required).
+  --no-seed     Copy files only.
+  -h, --help    Show this help.
+Any other option (e.g. --with=page-cache, --skip-large) is passed to bin/seed.
+
+Environment: WP_CLI, SEED_DOSSIERS, SEED_LARGE_MB (see bin/seed --help).
+Uses rsync when available, otherwise cp -R.
+USAGE
+}
+
+WP_PATH=""
+SEED=1
+SEED_ARGS=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --path=*) WP_PATH="${1#--path=}" ;;
+    --path) shift; WP_PATH="${1:-}" ;;
+    --no-seed) SEED=0 ;;
+    -h | --help) usage; exit 0 ;;
+    *) SEED_ARGS+=("$1") ;;
+  esac
+  shift
+done
+[ -n "$WP_PATH" ] || { usage >&2; sg_die "--path=DIR is required."; }
+[ -d "$WP_PATH" ] || sg_die "'$WP_PATH' is not a directory."
+WP_PATH="$(cd "$WP_PATH" && pwd)"
+
+SRC="$SG_ROOT/public/wp-content"
+[ -d "$SRC" ] || sg_die "Overlay source $SRC not found."
+
+sg_init_wp "$WP_PATH"
+DEST="$(sg_content_dir || true)"
+if ! sg_is_local_path "$DEST"; then
+  DEST="$WP_PATH/wp-content"
+fi
+[ -d "$DEST" ] || sg_die "wp-content not found at $DEST."
+if [ "$(cd "$SRC" && pwd -P)" = "$(cd "$DEST" && pwd -P)" ]; then
+  sg_info "Source and destination wp-content are the same directory; nothing to copy."
+else
+  if command -v rsync >/dev/null 2>&1; then
+    COPY_TOOL="rsync"
+  else
+    COPY_TOOL="cp"
+  fi
+  sg_step "Copying overlay into $DEST (using $COPY_TOOL)"
+
+  # copy_dir <src-dir> <dest-dir>: make dest an exact copy of src.
+  copy_dir() {
+    if [ "$COPY_TOOL" = rsync ]; then
+      mkdir -p "$2"
+      rsync -a --delete "$1/" "$2/"
+    else
+      rm -rf "$2"
+      mkdir -p "$(dirname "$2")"
+      cp -R "$1" "$2"
+    fi
+  }
+  # copy_file <src> <dest-dir>: add or update a single file.
+  copy_file() {
+    mkdir -p "$2"
+    if [ "$COPY_TOOL" = rsync ]; then
+      rsync -a "$1" "$2/"
+    else
+      cp -p "$1" "$2/"
+    fi
+  }
+
+  if [ -d "$SRC/themes/shadowgov" ]; then
+    copy_dir "$SRC/themes/shadowgov" "$DEST/themes/shadowgov"
+    sg_info "theme: shadowgov"
+  else
+    sg_warn "No themes/shadowgov in the overlay."
+  fi
+
+  if [ -d "$SRC/plugins" ]; then
+    for p in "$SRC"/plugins/*; do
+      [ -e "$p" ] || continue
+      name="$(basename "$p")"
+      [ "$name" = "index.php" ] && continue
+      if [ -d "$p" ]; then
+        copy_dir "$p" "$DEST/plugins/$name"
+      else
+        copy_file "$p" "$DEST/plugins"
+      fi
+      sg_info "plugin: $name"
+    done
+  fi
+
+  if [ -d "$SRC/mu-plugins" ]; then
+    for m in "$SRC"/mu-plugins/*; do
+      [ -e "$m" ] || continue
+      if [ -d "$m" ]; then
+        copy_dir "$m" "$DEST/mu-plugins/$(basename "$m")"
+      else
+        copy_file "$m" "$DEST/mu-plugins"
+      fi
+      sg_info "mu-plugin: $(basename "$m")"
+    done
+  fi
+fi
+
+if [ "$SEED" -eq 1 ]; then
+  exec "$SG_ROOT/bin/seed" "--path=$WP_PATH" ${SEED_ARGS[@]+"${SEED_ARGS[@]}"}
+fi
+sg_info "Overlay installed (seeding skipped)."

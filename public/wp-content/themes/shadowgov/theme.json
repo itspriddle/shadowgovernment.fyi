@@ -1,0 +1,261 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+	"version": 3,
+	"settings": {
+		"color": {
+			"defaultDuotone": false,
+			"defaultGradients": false,
+			"defaultPalette": false,
+			"palette": [
+				{
+					"color": "#0E0E0C",
+					"name": "Redacted Black",
+					"slug": "base"
+				},
+				{
+					"color": "#ECE6D6",
+					"name": "Off-White",
+					"slug": "contrast"
+				},
+				{
+					"color": "#D9C28F",
+					"name": "Manila",
+					"slug": "accent-1"
+				},
+				{
+					"color": "#D8342C",
+					"name": "Red String",
+					"slug": "accent-2"
+				},
+				{
+					"color": "#4AF07A",
+					"name": "Terminal Green",
+					"slug": "accent-3"
+				},
+				{
+					"color": "#9C978A",
+					"name": "Ash",
+					"slug": "accent-4"
+				},
+				{
+					"color": "#1A1916",
+					"name": "Dossier Gray",
+					"slug": "accent-5"
+				},
+				{
+					"color": "color-mix(in srgb, currentColor 20%, transparent)",
+					"name": "Faint Line",
+					"slug": "accent-6"
+				}
+			]
+		},
+		"layout": {
+			"contentSize": "680px",
+			"wideSize": "1200px"
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"name": "Manrope",
+					"slug": "manrope",
+					"fontFamily": "Manrope, sans-serif",
+					"fontFace": [
+						{
+							"src": [
+								"file:./assets/fonts/manrope/Manrope-VariableFont_wght.woff2"
+							],
+							"fontWeight": "200 800",
+							"fontStyle": "normal",
+							"fontFamily": "Manrope"
+						}
+					]
+				},
+				{
+					"name": "Special Elite",
+					"slug": "special-elite",
+					"fontFamily": "\"Special Elite\", \"Courier New\", monospace",
+					"fontFace": [
+						{
+							"src": [
+								"file:./assets/fonts/special-elite/SpecialElite-Regular.woff2"
+							],
+							"fontWeight": "400",
+							"fontStyle": "normal",
+							"fontFamily": "\"Special Elite\""
+						}
+					]
+				},
+				{
+					"name": "IBM Plex Mono",
+					"slug": "ibm-plex-mono",
+					"fontFamily": "\"IBM Plex Mono\", ui-monospace, monospace",
+					"fontFace": [
+						{
+							"src": [
+								"file:./assets/fonts/ibm-plex-mono/IBMPlexMono-Regular.woff2"
+							],
+							"fontWeight": "400",
+							"fontStyle": "normal",
+							"fontFamily": "\"IBM Plex Mono\""
+						},
+						{
+							"src": [
+								"file:./assets/fonts/ibm-plex-mono/IBMPlexMono-Bold.woff2"
+							],
+							"fontWeight": "700",
+							"fontStyle": "normal",
+							"fontFamily": "\"IBM Plex Mono\""
+						}
+					]
+				}
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var:preset|color|base",
+			"text": "var:preset|color|contrast"
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|manrope",
+			"fontSize": "var:preset|font-size|medium",
+			"fontWeight": "400",
+			"letterSpacing": "0",
+			"lineHeight": "1.6"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|special-elite",
+					"fontWeight": "400",
+					"letterSpacing": "0.01em",
+					"lineHeight": "1.2"
+				},
+				"color": {
+					"text": "var:preset|color|accent-1"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var:preset|color|accent-1"
+				},
+				"typography": {
+					"textDecoration": "underline"
+				},
+				":hover": {
+					"color": {
+						"text": "var:preset|color|accent-3"
+					}
+				}
+			},
+			"button": {
+				"border": {
+					"radius": "0"
+				},
+				"color": {
+					"background": "var:preset|color|accent-2",
+					"text": "var:preset|color|contrast"
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|ibm-plex-mono",
+					"fontWeight": "700",
+					"textTransform": "uppercase",
+					"letterSpacing": "0.08em"
+				},
+				":hover": {
+					"color": {
+						"background": "var:preset|color|accent-1",
+						"text": "var:preset|color|base"
+					}
+				}
+			},
+			"caption": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|ibm-plex-mono"
+				},
+				"color": {
+					"text": "var:preset|color|accent-4"
+				}
+			}
+		},
+		"blocks": {
+			"core/code": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|ibm-plex-mono",
+					"fontWeight": "400"
+				},
+				"color": {
+					"background": "var:preset|color|accent-5",
+					"text": "var:preset|color|accent-3"
+				}
+			},
+			"core/preformatted": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|ibm-plex-mono"
+				},
+				"color": {
+					"text": "var:preset|color|accent-3"
+				}
+			},
+			"core/post-date": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|ibm-plex-mono",
+					"textTransform": "uppercase",
+					"letterSpacing": "0.06em"
+				},
+				"color": {
+					"text": "var:preset|color|accent-4"
+				}
+			},
+			"core/post-terms": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|ibm-plex-mono"
+				}
+			},
+			"core/site-title": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|special-elite",
+					"fontWeight": "400",
+					"letterSpacing": "0.04em",
+					"textTransform": "uppercase"
+				}
+			},
+			"core/navigation": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|ibm-plex-mono",
+					"textTransform": "uppercase",
+					"letterSpacing": "0.08em"
+				}
+			},
+			"core/quote": {
+				"border": {
+					"color": "var:preset|color|accent-2",
+					"style": "solid",
+					"width": "0 0 0 3px"
+				},
+				"spacing": {
+					"padding": {
+						"left": "var:preset|spacing|30"
+					}
+				}
+			},
+			"core/separator": {
+				"color": {
+					"text": "var:preset|color|accent-2"
+				}
+			}
+		}
+	},
+	"templateParts": [
+		{
+			"area": "header",
+			"name": "header",
+			"title": "Header"
+		},
+		{
+			"area": "footer",
+			"name": "footer",
+			"title": "Footer"
+		}
+	]
+}

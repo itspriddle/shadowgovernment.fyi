@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# Build the full local site from scratch: core, config, database, install,
+# third-party plugins, then seed. Defaults come from wp-cli.local.yml.
+set -euo pipefail
+
+usage() {
+  cat <<USAGE
+Usage: bin/setup [--reset] [-- <bin/seed args>]
+
+  --reset   Drop all tables in the local database before installing.
+
+Env: WP_VERSION (default 7.1.5), WP_CLI (default wp).
+USAGE
+}
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root"
+WP="${WP_CLI:-wp}"
+WP_VERSION="${WP_VERSION:-7.1.5}"
+reset=0
+seed_args=()
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --reset) reset=1 ;;
+    --) shift; seed_args=("$@"); break ;;
+    -h|--help) usage; exit 0 ;;
+    *) echo "Unknown argument: $1" >&2; usage >&2; exit 2 ;;
+  esac
+  shift
+done
+
+wpc() { WP_CLI_DISABLE_AUTO_CHECK_UPDATE=1 $WP --path=public "$@"; }
+
+if [ ! -f public/wp-includes/version.php ]; then
+  echo "==> Downloading WordPress $WP_VERSION"
+  wpc core download --version="$WP_VERSION"
+fi
+
+if [ ! -f public/wp-config.php ]; then
+  echo "==> Creating wp-config.php"
+  wpc config create --skip-check
+fi
+
+wpc db create 2>/dev/null || true
+
+if [ "$reset" -eq 1 ]; then
+  echo "==> Resetting database"
+  wpc db reset --yes
+fi
+
+if ! wpc core is-installed 2>/dev/null; then
+  echo "==> Installing WordPress"
+  wpc core install --skip-email
+fi
+
+if ! wpc theme is-installed twentytwentyfive; then
+  wpc theme install twentytwentyfive
+fi
+
+bin/fetch-plugins
+bin/seed --path=public ${seed_args[@]+"${seed_args[@]}"}

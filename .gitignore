@@ -14,3 +14,7 @@
 /public/wp-content/plugins/*
 !/public/wp-content/plugins/burrow-watch/
 !/public/wp-content/mu-plugins/
+
+# Build-junk fixture artifacts
+node_modules/
+*.log

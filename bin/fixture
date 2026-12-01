@@ -1,0 +1,188 @@
+#!/usr/bin/env bash
+# Opt-in fixtures that deliberately make a site awkward to build or deploy.
+set -euo pipefail
+
+SG_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+# shellcheck source=seed/lib/common.sh source-path=SCRIPTDIR/..
+. "$SG_ROOT/seed/lib/common.sh"
+
+CONST_MARKER="// sg-fixture:const-config (remove with: bin/fixture const-config --undo)"
+CONST_LINE="const SG_THREAT_LEVEL = 'severe';"
+
+usage() {
+  cat <<'USAGE'
+Usage: bin/fixture <name> [--path=DIR] [--undo]
+       bin/fixture --list
+
+Fixtures:
+  page-cache        Activate WP Super Cache and enable caching, which writes
+                    wp-content/advanced-cache.php and define('WP_CACHE', true)
+                    into wp-config.php. Undo deactivates the plugin (which
+                    removes both).
+  const-config      Add `const SG_THREAT_LEVEL = 'severe';` to wp-config.php
+                    above the "stop editing" line. Undo removes it.
+  external-symlink  Create wp-content/sg-outside-link -> /etc/hosts, a symlink
+                    pointing outside the WordPress tree. Undo removes it.
+  huge-page         Create a page ("Huge Page", slug huge-page) with more than
+                    5 MB of post_content. Undo deletes it.
+  build-junk        Drop build leftovers: plugins/burrow-watch/node_modules/
+                    (.keep + a small .js file), wp-content/.env.sample-junk and
+                    wp-content/sg-debug.log. Undo removes them.
+
+Options:
+  --path=DIR   WordPress root (default: ./public in this repo if present).
+  --undo       Revert the fixture.
+  -h, --help   Show this help.
+
+Environment:
+  WP_CLI       WP-CLI command (default "wp").
+USAGE
+}
+
+NAME=""
+WP_PATH=""
+UNDO=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --path=*) WP_PATH="${1#--path=}" ;;
+    --path) shift; WP_PATH="${1:-}" ;;
+    --undo) UNDO=1 ;;
+    --list) usage | sed -n '/^Fixtures:/,/^Options:/p' | sed '1d;$d'; exit 0 ;;
+    -h | --help) usage; exit 0 ;;
+    -*) usage >&2; sg_die "Unknown option: $1" ;;
+    *) [ -z "$NAME" ] || sg_die "Only one fixture per call (got '$NAME' and '$1')."; NAME="$1" ;;
+  esac
+  shift
+done
+[ -n "$NAME" ] || { usage >&2; exit 64; }
+
+sg_init_wp "$WP_PATH"
+sg_require_installed
+
+# Rewrite a file in place (keeps owner and permissions) from a temp copy.
+replace_file_contents() {
+  local target="$1" tmp="$2"
+  cat "$tmp" > "$target"
+  rm -f "$tmp"
+}
+
+fixture_page_cache() {
+  wpc plugin is-installed wp-super-cache >/dev/null 2>&1 \
+    || sg_die "wp-super-cache is not installed (run bin/fetch-plugins)."
+  if [ "$UNDO" -eq 1 ]; then
+    if wpc plugin is-active wp-super-cache >/dev/null 2>&1; then
+      wpc plugin deactivate wp-super-cache
+    fi
+    # Deactivation keeps WPSC's config file; remove it for a clean revert.
+    local content
+    content="$(sg_content_dir)"
+    if sg_is_local_path "$content"; then
+      rm -f "$content/wp-cache-config.php"
+    fi
+    wpc eval-file "$SG_ROOT/seed/cli/fixture-page-cache.php" status
+    return
+  fi
+  if ! wpc plugin is-active wp-super-cache >/dev/null 2>&1; then
+    wpc plugin activate wp-super-cache
+  fi
+  wpc eval-file "$SG_ROOT/seed/cli/fixture-page-cache.php" enable
+}
+
+fixture_const_config() {
+  local config tmp
+  config="$(sg_wp_value config path)" || sg_die "Could not locate wp-config.php."
+  [ -f "$config" ] || sg_die "Could not locate wp-config.php."
+  [ -w "$config" ] || sg_die "$config is not writable."
+  tmp="$(mktemp "${TMPDIR:-/tmp}/sg-wpconfig.XXXXXX")"
+
+  if [ "$UNDO" -eq 1 ]; then
+    awk -v m="$CONST_MARKER" -v l="$CONST_LINE" '$0 != m && $0 != l' "$config" > "$tmp"
+    replace_file_contents "$config" "$tmp"
+    sg_info "Removed SG_THREAT_LEVEL from $config"
+    return
+  fi
+  if grep -qF "$CONST_LINE" "$config"; then
+    rm -f "$tmp"
+    sg_info "SG_THREAT_LEVEL already present in $config"
+    return
+  fi
+  # Insert above "That's all, stop editing!" (not the "Add any custom values"
+  # comment that also mentions it); fall back to the wp-settings.php require.
+  local pattern="stop editing!"
+  grep -qF "$pattern" "$config" || pattern="wp-settings.php"
+  awk -v m="$CONST_MARKER" -v l="$CONST_LINE" -v p="$pattern" '
+    !done && index($0, p) { print m; print l; done = 1 }
+    { print }
+    END { if (!done) { print ""; print m; print l } }
+  ' "$config" > "$tmp"
+  replace_file_contents "$config" "$tmp"
+  sg_info "Added $CONST_LINE to $config"
+}
+
+fixture_external_symlink() {
+  local content link
+  content="$(sg_content_dir)"
+  sg_is_local_path "$content" || sg_die "wp-content '$content' is not a local path."
+  link="$content/sg-outside-link"
+  if [ "$UNDO" -eq 1 ]; then
+    rm -f "$link"
+    sg_info "Removed $link"
+    return
+  fi
+  ln -sfn /etc/hosts "$link"
+  sg_info "Created $link -> /etc/hosts"
+}
+
+fixture_huge_page() {
+  if [ "$UNDO" -eq 1 ]; then
+    wpc eval-file "$SG_ROOT/seed/cli/fixture-huge-page.php" undo
+  else
+    wpc eval-file "$SG_ROOT/seed/cli/fixture-huge-page.php"
+  fi
+}
+
+fixture_build_junk() {
+  local content plugins bw
+  content="$(sg_content_dir)"
+  sg_is_local_path "$content" || sg_die "wp-content '$content' is not a local path."
+  plugins="$(sg_plugin_dir)"
+  bw="$plugins/burrow-watch"
+
+  if [ "$UNDO" -eq 1 ]; then
+    rm -f "$bw/node_modules/.keep" "$bw/node_modules/sg-left-pad/index.js" \
+      "$content/.env.sample-junk" "$content/sg-debug.log"
+    rmdir "$bw/node_modules/sg-left-pad" 2>/dev/null || true
+    rmdir "$bw/node_modules" 2>/dev/null || true
+    sg_info "Removed build junk."
+    return
+  fi
+
+  if [ -d "$bw" ]; then
+    mkdir -p "$bw/node_modules/sg-left-pad"
+    : > "$bw/node_modules/.keep"
+    cat > "$bw/node_modules/sg-left-pad/index.js" <<'JS'
+// Build leftover planted by bin/fixture build-junk. Should never be deployed.
+module.exports = (s, n, c = ' ') => String(s).padStart(n, c);
+JS
+    sg_info "Created $bw/node_modules/{.keep,sg-left-pad/index.js}"
+  else
+    sg_warn "burrow-watch is not installed at $bw; skipping node_modules."
+  fi
+  cat > "$content/.env.sample-junk" <<'ENV'
+# Build leftover planted by bin/fixture build-junk. Fake values only.
+SG_BURROW_API_KEY=not-a-real-key
+SG_TOP_HAT_SECRET=also-not-real
+ENV
+  printf '[%s] PHP Notice: groundhog not found in burrow.php on line 7\n' "$(date -u '+%d-%b-%Y %H:%M:%S UTC')" \
+    > "$content/sg-debug.log"
+  sg_info "Created $content/.env.sample-junk and $content/sg-debug.log"
+}
+
+case "$NAME" in
+  page-cache) fixture_page_cache ;;
+  const-config) fixture_const_config ;;
+  external-symlink) fixture_external_symlink ;;
+  huge-page) fixture_huge_page ;;
+  build-junk) fixture_build_junk ;;
+  *) usage >&2; sg_die "Unknown fixture: $NAME" ;;
+esac

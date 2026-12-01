@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Build a release archive: the site's theme, plugins (ours and the pinned
+# third-party ones), mu-plugins, and the seed tooling. No core, no config.
+#
+# Layout (extract anywhere, then run bin/install --path=<wp root>):
+#   shadowgovernment-<version>/
+#     bin/{install,seed,fixture}  seed/  plugins.lock  README.md
+#     public/wp-content/{themes/shadowgov,plugins/*,mu-plugins/*}
+set -euo pipefail
+
+usage() { echo "Usage: bin/package [version]   (default: git describe)"; }
+case "${1:-}" in -h|--help) usage; exit 0 ;; esac
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root"
+
+version="${1:-$(git describe --tags --always --dirty)}"
+version="${version#v}"
+[[ "$version" =~ ^[0-9A-Za-z._-]+$ ]] || { echo "Invalid version: $version" >&2; exit 1; }
+
+name="shadowgovernment-$version"
+stage="$root/dist/$name"
+rm -rf "$stage" "$root/dist/$name.tar.gz" "$root/dist/$name.zip"
+mkdir -p "$stage"
+
+# Copy our own files (tracked or new, never ignored) for the shipped paths.
+git ls-files -z --cached --others --exclude-standard -- \
+    bin/install bin/seed bin/fixture seed plugins.lock README.md \
+    public/wp-content/themes/shadowgov \
+    public/wp-content/plugins/burrow-watch \
+    public/wp-content/mu-plugins |
+  while IFS= read -r -d '' f; do
+    [ -e "$f" ] || continue
+    mkdir -p "$stage/$(dirname "$f")"
+    cp -p "$f" "$stage/$f"
+  done
+
+# Third-party plugins, verified against plugins.lock.
+bin/fetch-plugins --dest="$stage/public/wp-content/plugins"
+
+# Stamp the version so a deploy (and a rollback) is visible on the site.
+perl -pi -e "s/^(\\s*\\*?\\s*Version:\\s*).*/\${1}$version/" \
+  "$stage/public/wp-content/themes/shadowgov/style.css" \
+  "$stage/public/wp-content/plugins/burrow-watch/burrow-watch.php"
+perl -pi -e "s/^(const BURROW_WATCH_VERSION\\s*=\\s*')[^']*/\${1}$version/" \
+  "$stage/public/wp-content/plugins/burrow-watch/burrow-watch.php"
+
+(cd "$root/dist" && tar -czf "$name.tar.gz" "$name" && zip -qr "$name.zip" "$name")
+
+(cd "$root/dist" && if command -v sha256sum >/dev/null; then sha256sum "$name.tar.gz" "$name.zip"; else shasum -a 256 "$name.tar.gz" "$name.zip"; fi) > "$root/dist/$name.sha256"
+
+echo "Built:"
+ls -lh "$root/dist/$name".*

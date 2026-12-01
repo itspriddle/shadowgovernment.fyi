@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# Download the pinned third-party plugins listed in plugins.lock from
+# wordpress.org, verify their sha256, and install them into wp-content/plugins.
+set -euo pipefail
+
+usage() {
+  cat <<USAGE
+Usage: bin/fetch-plugins [--dest=DIR] [--update-hashes]
+
+  --dest=DIR        Plugins directory (default: public/wp-content/plugins)
+  --update-hashes   Rewrite plugins.lock with the hashes of the downloaded zips
+                    instead of verifying them. Review the diff before committing.
+USAGE
+}
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+dest="$root/public/wp-content/plugins"
+update_hashes=0
+
+for arg in "$@"; do
+  case "$arg" in
+    --dest=*) dest="${arg#*=}" ;;
+    --update-hashes) update_hashes=1 ;;
+    -h|--help) usage; exit 0 ;;
+    *) echo "Unknown argument: $arg" >&2; usage >&2; exit 2 ;;
+  esac
+done
+
+sha256() {
+  if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -d' ' -f1
+  else shasum -a 256 "$1" | cut -d' ' -f1; fi
+}
+
+mkdir -p "$dest"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+lock_out="$tmp/plugins.lock"
+
+while IFS= read -r line || [ -n "$line" ]; do
+  case "$line" in ''|'#'*) echo "$line" >> "$lock_out"; continue ;; esac
+  read -r slug version expected <<<"$line"
+  [[ "$slug" =~ ^[a-z0-9-]+$ && "$version" =~ ^[0-9A-Za-z.-]+$ ]] || { echo "Bad lock line: $line" >&2; exit 1; }
+
+  zip="$tmp/$slug.zip"
+  echo "==> $slug $version"
+  curl -fsSL --retry 3 -o "$zip" "https://downloads.wordpress.org/plugin/$slug.$version.zip"
+  actual="$(sha256 "$zip")"
+
+  if [ "$update_hashes" -eq 1 ]; then
+    printf '%-15s %-6s %s\n' "$slug" "$version" "$actual" >> "$lock_out"
+  elif [ "$actual" != "${expected:-}" ]; then
+    echo "sha256 mismatch for $slug $version: expected ${expected:-<none>}, got $actual" >&2
+    exit 1
+  fi
+
+  # Extract to a scratch dir and require exactly one top-level dir named after the slug.
+  mkdir "$tmp/x-$slug"
+  unzip -q "$zip" -d "$tmp/x-$slug"
+  top="$(ls -A "$tmp/x-$slug")"
+  [ "$top" = "$slug" ] || { echo "Unexpected archive layout for $slug: $top" >&2; exit 1; }
+
+  rm -rf "${dest:?}/$slug"
+  mv "$tmp/x-$slug/$slug" "$dest/$slug"
+done < "$root/plugins.lock"
+
+if [ "$update_hashes" -eq 1 ]; then
+  cp "$lock_out" "$root/plugins.lock"
+  echo "plugins.lock updated."
+fi
+echo "Plugins installed into $dest"
